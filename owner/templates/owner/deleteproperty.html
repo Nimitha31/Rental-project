@@ -1,0 +1,16 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block content %}
+<div class="delete-property-container">
+    <h2>Delete Property</h2>
+
+    <p>Are you sure you want to delete <strong>{{ obj.title }}</strong>?</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit">Yes, Delete</button>
+        <a href="{% url 'home' %}">Cancel</a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block content %}
+<div class="properties-container">
+    <h2>All Properties</h2>
+    <hr>
+
+    <div class="property-grid">
+        {% for x in properties %}
+        <div class="property-card">
+            <a href="{% url 'property' x.id %}">
+                {% if x.images.first %}
+                    <img src="{{ x.images.first.image.url }}" alt="{{ x.title }}">
+                {% else %}
+                    <img src="{% static 'images/defaultimage.jpg' %}" alt="Default Image">
+                {% endif %}
+            </a>
+
+            <h3>{{ x.title }}</h3>
+            <p>₹ {{ x.price }}</p>
+            <p>{{ x.property_type|capfirst }}</p>
+
+            {% if user.is_authenticated and x.owner == user %}
+            <div class="property-actions">
+                <a href="{% url 'updateproperty' x.id %}">✏️ Edit</a>
+                <a href="{% url 'deleteproperty' x.id %}">🗑 Delete</a>
+            </div>
+            {% endif %}
+        </div>
+        {% empty %}
+            <p>No properties available.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

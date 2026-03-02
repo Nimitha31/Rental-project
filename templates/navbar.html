@@ -1,0 +1,20 @@
+{% load static %}
+
+<nav class="main-navbar">
+    <div class="nav-container">
+        <a href="{% url 'home' %}" class="brand">
+            🏠 House Rental
+        </a>
+
+        <div class="nav-links">
+            {% if user.is_authenticated %}
+                <span>{{ user.username }}</span>
+                <a href="{% url 'createproperty' %}"><i class="fa fa-plus-circle"></i> Add Property</a>
+                <a href="{% url 'logout' %}"><i class="fa fa-sign-out-alt"></i> Logout</a>
+            {% else %}
+                <a href="{% url 'login' %}"><i class="fa fa-sign-in-alt"></i> Login</a>
+                <a href="{% url 'register' %}"><i class="fa fa-user-plus"></i> Register</a>
+            {% endif %}
+        </div>
+    </div>
+</nav>
